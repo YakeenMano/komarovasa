@@ -579,3 +579,9 @@ html {
     padding-left: 20px;
   }
 }
+/* Keep the swipe surface clear on phones. */
+@media (hover: none) and (pointer: coarse) {
+  .fancybox__container .f-button.is-arrow {
+    display: none;
+  }
+}

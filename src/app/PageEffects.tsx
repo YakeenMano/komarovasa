@@ -1,3 +1,4 @@
+import { bindGallerySwipe } from "../shared/gallerySwipe";
 import { useLayoutEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
@@ -20,6 +21,7 @@ export function PageEffects() {
         : {}),
       on: { init: () => scroll?.stop(), destroy: () => scroll?.start() },
     });
+    const unbindSwipe = bindGallerySwipe();
     const loader = document.getElementById("loader")!;
     const root = document.getElementById("root")!;
     let finished = false;
@@ -72,6 +74,7 @@ export function PageEffects() {
       window.clearTimeout(timeout);
       document.removeEventListener("click", navigate);
       window.removeEventListener("pageshow", restore);
+      unbindSwipe();
       Fancybox.unbind(selector);
       scroll?.destroy();
     };
