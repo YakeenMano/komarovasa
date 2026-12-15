@@ -236,3 +236,42 @@ footer h3 {
       transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
+html {
+  scroll-padding-top: calc(var(--header-height, 89px) + 12px);
+}
+@media (max-width: 760px) {
+  header {
+    padding-block: 12px;
+    gap: 12px;
+  }
+  .profile strong {
+    font-size: 18px;
+  }
+  .profile span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 400px) {
+  footer .profile {
+    gap: 6px;
+  }
+  footer .profile strong {
+    font-size: 15px;
+  }
+  footer .profile span {
+    font-size: 11px;
+  }
+  footer .profile + a {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tools span {
+    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .tools span:hover {
+    transform: scale(1.16);
+    z-index: 1;
+  }
+}

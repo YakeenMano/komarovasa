@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 const behance = (
   <a
     href="https://www.behance.net/komarovasofya"
@@ -9,26 +10,51 @@ const behance = (
 );
 function Logo() {
   return (
-    <a className="flex items-center gap-2.5" href="/">
-      <span className="grid place-items-center rounded-full size-[46px] bg-[#333a47] text-white text-lg font-bold">
-        СК
-      </span>
-      <span>
+    <div className="profile flex items-center gap-3">
+      <a
+        href="https://t.me/dsgn_sof"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Написать Софье в Telegram"
+        className="relative block size-[46px] shrink-0 rounded-full overflow-hidden"
+      >
+        <img
+          className="absolute max-w-none w-[130.43%] h-auto left-[-20.81%] top-[-23.92%]"
+          src="/sofya.webp"
+          width="240"
+          height="320"
+          alt="Софья Комарова"
+        />
+      </a>
+      <a href="/">
         <strong className="block text-[21px] leading-[25px]">
           Софья Комарова
         </strong>
         <span className="block text-[15px] leading-[1.3] opacity-65 mt-0.5">
           Графический дизайнер
         </span>
-      </span>
-    </a>
+      </a>
+    </div>
   );
 }
 export function Header() {
+  const header = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const node = header.current!;
+    const update = () =>
+      document.documentElement.style.setProperty(
+        "--header-height",
+        node.offsetHeight + "px",
+      );
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
     <header
-      id="top"
-      className="flex flex-wrap gap-5 justify-between items-center min-h-[89px] border-b border-[#eee] px-6 py-5"
+      ref={header}
+      className="sticky top-0 z-30 bg-white flex flex-wrap gap-5 justify-between items-center min-h-[89px] border-b border-[#eee] px-6 py-5"
     >
       <Logo />
       <nav className="flex gap-9 mr-5 leading-[1.3]">
