@@ -1,28 +1,19 @@
-import { Fancybox } from "@fancyapps/ui/dist/fancybox";
-
+import { useMobile } from "./useMobile";
 export function Photo({ src, alt }: { src: string; alt: string }) {
+  const mobile = useMobile();
   return (
-    <a
-      className="block h-full cursor-zoom-in"
-      href={src}
-      onClick={(event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-          return;
-        event.preventDefault();
-        Fancybox.show(
-          [{ src, type: "image", alt }],
-          matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? { zoomEffect: false, showClass: false, hideClass: false }
-            : {},
-        );
-      }}
-    >
-      <img
-        className="size-full object-cover"
-        loading="lazy"
-        src={src}
-        alt={alt}
-      />
+    <a className="block h-full cursor-zoom-in" data-fancybox="case" href={src}>
+      {mobile && src === "/work/edem-5-0.webp" ? (
+        <div className="edem-cover edem-detail">
+          <img src="/edem-case.svg" alt={alt} />
+        </div>
+      ) : (
+        <img
+          className="size-full object-cover"
+          src={src.replace("/work/", "/preview/")}
+          alt={alt}
+        />
+      )}
     </a>
   );
 }

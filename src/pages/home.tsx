@@ -1,10 +1,11 @@
+import { useMobile } from "../shared/useMobile";
 import { useRef, type PointerEvent } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import "swiper/css";
 import { experience } from "../entities/experience";
 type Card = { cover: string; slug: string; name: string; tags: string[] };
-function Slider({ projects }: { projects: Card[] }) {
+function DesktopSlider({ projects }: { projects: Card[] }) {
   const tip = useRef<HTMLDivElement>(null);
   function hideTip() {
     tip.current?.removeAttribute("data-visible");
@@ -102,14 +103,53 @@ function Slider({ projects }: { projects: Card[] }) {
     </section>
   );
 }
+function MobileProjects({ projects }: { projects: Card[] }) {
+  return (
+    <section id="projects" className="mobile-projects">
+      <h2>Проекты</h2>
+      {projects.map(({ slug, name, cover, tags }) => (
+        <a key={slug} href={"/" + slug}>
+          {slug === "edem" ? (
+            <div className="edem-cover">
+              <img src="/edem-mobile.svg" alt="" />
+            </div>
+          ) : (
+            <img
+              src={cover}
+              width="617"
+              height="353"
+              alt=""
+              className="w-full"
+            />
+          )}
+          <strong>
+            {name}
+            <span aria-hidden="true">→</span>
+          </strong>
+          <div className="flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <span className="tag" key={t}>
+                {t}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </section>
+  );
+}
 export function Home({ projects }: { projects: Card[] }) {
+  const mobile = useMobile();
   return (
     <main>
       <section className="intro flex justify-between gap-6 flex-wrap px-6">
         <div>
           <h1 className="font-bold">
-            Графический дизайнер. Разрабатываю айдентику и визуальные
-            <br /> коммуникации для брендов и агентств.
+            Графический дизайнер<span className="desktop-only">. </span>
+            <span className="intro-detail">
+              Разрабатываю айдентику и визуальные
+              <br /> коммуникации для брендов и агентств.
+            </span>
           </h1>
           <p className="mt-[13px] text-[#747477] leading-[1.3]">
             Около четырёх лет работаю с рекламой, рассылками и дизайном для
@@ -119,7 +159,7 @@ export function Home({ projects }: { projects: Card[] }) {
             <br /> под разные площадки.
           </p>
         </div>
-        <div className="mr-[21px] mt-1.5">
+        <div className="desktop-only mr-[21px] mt-1.5">
           <div className="tools flex gap-1 font-extrabold">
             <span className="bg-black">
               <img src="/figma.png" alt="Figma" className="scale-[1.6545]" />
@@ -128,8 +168,19 @@ export function Home({ projects }: { projects: Card[] }) {
             <span className="bg-[#11243d] text-[#59b9ff]">Ps</span>
           </div>
         </div>
+        <div className="mobile-only mobile-tools">
+          {["Figma", "Illustrator", "Photoshop"].map((t) => (
+            <span key={t} className="tag">
+              {t}
+            </span>
+          ))}
+        </div>
       </section>
-      <Slider projects={projects} />
+      {mobile ? (
+        <MobileProjects projects={projects} />
+      ) : (
+        <DesktopSlider projects={projects} />
+      )}
       <section
         id="experience"
         className="px-6 pt-[56px] pb-[52px] text-[#5f5f62] flex flex-col gap-3"

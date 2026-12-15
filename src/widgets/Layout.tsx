@@ -37,7 +37,7 @@ function Logo() {
     </div>
   );
 }
-export function Header() {
+export function Header({ project }: { project: boolean }) {
   const header = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const node = header.current!;
@@ -57,11 +57,16 @@ export function Header() {
       className="sticky top-0 z-30 bg-white flex flex-wrap gap-5 justify-between items-center min-h-[89px] border-b border-[#eee] px-6 py-5"
     >
       <Logo />
+      <div className="mobile-only mobile-behance">{behance} →</div>
       <nav className="flex gap-9 mr-5 leading-[1.3]">
-        <a href="/#projects">Проекты</a>
-        <a href="/#experience">Опыт</a>
+        <a href="/#projects">
+          {project && <span className="mobile-only">← </span>}Проекты
+        </a>
+        <a className={project ? "desktop-only" : ""} href="/#experience">
+          Опыт
+        </a>
         <a href="#contacts">Контакты</a>
-        {behance}
+        <span className="desktop-only">{behance}</span>
       </nav>
     </header>
   );

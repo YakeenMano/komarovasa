@@ -1,3 +1,4 @@
+import { PageEffects } from "./PageEffects";
 import "@fontsource-variable/manrope";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import "./styles.css";
@@ -16,7 +17,7 @@ if (current) {
 }
 createRoot(document.getElementById("root")!).render(
   <>
-    <Header />
+    <Header project={!!current} />
     {current ? (
       <main className="project max-w-[944px] mx-auto px-[22px] pb-10">
         <current.Page />
@@ -24,7 +25,11 @@ createRoot(document.getElementById("root")!).render(
           className="flex justify-between bg-zinc-100 p-4 rounded-[10px] text-[17px] leading-[1.3] min-h-[62px] items-center"
           href={"/" + next.slug}
         >
-          Следующий проект · {next.name}
+          <span>
+            <span className="next-label">Следующий проект</span>
+            <span className="desktop-only"> · </span>
+            {next.name}
+          </span>
           <span>→</span>
         </a>
       </main>
@@ -32,5 +37,6 @@ createRoot(document.getElementById("root")!).render(
       <Home projects={projects} />
     )}
     <Footer />
+    <PageEffects />
   </>,
 );

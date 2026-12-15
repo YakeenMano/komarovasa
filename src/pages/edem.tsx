@@ -1,3 +1,4 @@
+import { Process } from "../entities/Process";
 import { Gallery } from "../entities/Gallery";
 export default function Project() {
   return (
@@ -88,13 +89,7 @@ export default function Project() {
         </p>
       </div>
       <Gallery id="edem-6" />
-      <div className="flex flex-col gap-3 items-start pb-[52px] relative w-full">
-        <h2>Дизайн-процесс</h2>
-        <p className="font-normal leading-[1.3] relative text-[15px] text-[color:#2657c8]">
-          Этапы работы
-        </p>
-        <Gallery id="edem-7" />
-      </div>
+      <Process id="edem-7" />
       <div className="case-section">
         <h2>Решение</h2>
         <p className="case-copy">

@@ -1,13 +1,57 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="loading">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="90x90" href="/favicon.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Софья Комарова — графический дизайнер</title>
+    <style>
+      html.loading {
+        overflow: hidden;
+      }
+      #loader:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        z-index: 9999;
+        background: #fff;
+        color: #191919;
+        font: 900 34px/1 system-ui;
+      }
+      #loader span {
+        display: grid;
+        gap: 12px;
+        letter-spacing: -2px;
+      }
+      #loader span:after {
+        content: "";
+        height: 3px;
+        border-radius: 4px;
+        background: #2657c8;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #loader span:after {
+          animation: loading 850ms ease-in-out infinite alternate;
+        }
+      }
+      @keyframes loading {
+        from {
+          transform: scaleX(0.25);
+          opacity: 0.45;
+        }
+        to {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+      }
+    </style>
   </head>
   <body id="top">
-    <div id="root"></div>
+    <div id="loader" role="status" aria-label="Загрузка портфолио">
+      <span aria-hidden="true">SK</span>
+    </div>
+    <div id="root" inert></div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>
