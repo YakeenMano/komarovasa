@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/:slug(halva|edem|borscht|target|lumo)",
+      "destination": "/index.html"
+    }
+  ]
+}

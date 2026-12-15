@@ -1,0 +1,331 @@
+{
+  "edem-5": {
+    "width": 900,
+    "height": 393,
+    "space": 0,
+    "caption": "Баннера для таргетированной рекламы",
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 393]]
+  },
+  "edem-6": {
+    "width": 900,
+    "height": 517,
+    "space": 40,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 437, 246],
+      [462, 0, 438, 246],
+      [0, 271, 437, 246],
+      [462, 271, 438, 246]
+    ]
+  },
+  "edem-7": {
+    "width": 900,
+    "height": 212,
+    "space": 0,
+    "overlay": false,
+    "diagram": true,
+    "tiles": [[0, 0, 900, 212]]
+  },
+  "edem-8": {
+    "width": 900,
+    "height": 322,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 322]]
+  },
+  "borscht-9": {
+    "width": 900,
+    "height": 393,
+    "space": 0,
+    "caption": "Разработка брендинга для стритфуда во Флориде",
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 393]]
+  },
+  "borscht-10": {
+    "width": 896,
+    "height": 315,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [280, 0, 318, 176],
+      [175, 254, 124, 36],
+      [397, 225, 65, 90],
+      [558, 262, 162, 20]
+    ]
+  },
+  "borscht-11": {
+    "width": 900,
+    "height": 212,
+    "space": 0,
+    "overlay": false,
+    "diagram": true,
+    "tiles": [[0, 0, 900, 212]]
+  },
+  "borscht-12": {
+    "width": 900,
+    "height": 602,
+    "space": 72,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 263, 329],
+      [278, 0, 264, 264],
+      [560, 0, 340, 602],
+      [0, 338, 264, 264],
+      [278, 273, 264, 329]
+    ]
+  },
+  "borscht-13": {
+    "width": 900,
+    "height": 485,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 389, 485],
+      [410, 0, 490, 275],
+      [410, 296, 490, 189]
+    ]
+  },
+  "borscht-14": {
+    "width": 900,
+    "height": 474,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 293, 473],
+      [315, 0, 279, 256],
+      [616, 0, 284, 256],
+      [315, 271, 279, 203],
+      [616, 270, 284, 204]
+    ]
+  },
+  "borscht-15": {
+    "width": 900,
+    "height": 474,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 315, 474],
+      [315, 0, 266, 224],
+      [581, 0, 319, 224],
+      [315, 224, 585, 250]
+    ]
+  },
+  "target-16": {
+    "width": 900,
+    "height": 393,
+    "space": 0,
+    "caption": "Первый экран промосайта акции и кадр из рекламного ролика",
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 393]]
+  },
+  "target-17": {
+    "width": 900,
+    "height": 507,
+    "space": 52,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 507]]
+  },
+  "target-18": {
+    "width": 900,
+    "height": 352,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 352]]
+  },
+  "target-19": {
+    "width": 900,
+    "height": 212,
+    "space": 0,
+    "overlay": false,
+    "diagram": true,
+    "tiles": [[0, 0, 900, 212]]
+  },
+  "target-20": {
+    "width": 900,
+    "height": 352,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 352]]
+  },
+  "target-21": {
+    "width": 896,
+    "height": 472,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 441, 264],
+      [455, 0, 441, 264],
+      [0, 279, 441, 193],
+      [455, 279, 441, 193]
+    ]
+  },
+  "lumo-23": {
+    "width": 900,
+    "height": 393,
+    "space": 0,
+    "caption": "Концепт для международного рынка",
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 393]]
+  },
+  "lumo-24": {
+    "width": 900,
+    "height": 288,
+    "space": 52,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 331, 288],
+      [351, 0, 549, 288]
+    ]
+  },
+  "lumo-25": {
+    "width": 900,
+    "height": 506,
+    "space": 56,
+    "overlay": true,
+    "diagram": false,
+    "tiles": [
+      [0, 29, 900, 266],
+      [0, 313, 488, 193],
+      [503, 313, 226, 193],
+      [744, 313, 156, 193]
+    ]
+  },
+  "lumo-26": {
+    "width": 900,
+    "height": 499,
+    "space": 55,
+    "overlay": true,
+    "diagram": false,
+    "tiles": [
+      [0, 20, 900, 268],
+      [0, 306, 485, 193],
+      [503, 306, 397, 193]
+    ]
+  },
+  "lumo-27": {
+    "width": 900,
+    "height": 212,
+    "space": 0,
+    "overlay": false,
+    "diagram": true,
+    "tiles": [[0, 0, 900, 212]]
+  },
+  "lumo-28": {
+    "width": 900,
+    "height": 468,
+    "space": 52,
+    "overlay": true,
+    "diagram": false,
+    "tiles": [
+      [0, 27, 402, 441],
+      [430, 27, 470, 228],
+      [430, 271, 470, 196]
+    ]
+  },
+  "halva-29": {
+    "width": 900,
+    "height": 395,
+    "space": 0,
+    "caption": "Визуал для партнёрской рекламы",
+    "overlay": false,
+    "diagram": false,
+    "tiles": [[0, 0, 900, 395]]
+  },
+  "halva-30": {
+    "width": 900,
+    "height": 475,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 490, 209],
+      [505, 0, 190, 114],
+      [710, 0, 190, 114],
+      [505, 129, 190, 114],
+      [710, 129, 190, 114],
+      [0, 224, 237, 103],
+      [253, 224, 237, 103],
+      [0, 343, 237, 132],
+      [253, 343, 237, 132],
+      [505, 259, 395, 216]
+    ]
+  },
+  "halva-31": {
+    "width": 900,
+    "height": 474,
+    "space": 40,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 443, 249],
+      [459, 0, 441, 249],
+      [0, 270, 144, 204],
+      [160, 270, 363, 204],
+      [538, 270, 144, 204],
+      [697, 270, 203, 204]
+    ]
+  },
+  "halva-32": {
+    "width": 900,
+    "height": 475,
+    "space": 40,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 167, 474],
+      [208, 0, 190, 472],
+      [438, 0, 104, 475],
+      [581, 0, 124, 475],
+      [744, 0, 156, 475]
+    ]
+  },
+  "halva-33": {
+    "width": 900,
+    "height": 474,
+    "space": 40,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [1, 0, 295, 474],
+      [303, 0, 295, 474],
+      [605, 0, 294, 474]
+    ]
+  },
+  "halva-34": {
+    "width": 900,
+    "height": 212,
+    "space": 0,
+    "overlay": false,
+    "diagram": true,
+    "tiles": [[0, 0, 900, 212]]
+  },
+  "halva-35": {
+    "width": 900,
+    "height": 475,
+    "space": 56,
+    "overlay": false,
+    "diagram": false,
+    "tiles": [
+      [0, 0, 219, 475],
+      [273, 0, 356, 475],
+      [682, 0, 218, 475]
+    ]
+  }
+}
