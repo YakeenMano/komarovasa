@@ -3,7 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 const end = Date.parse("2027-01-01T00:00:00+07:00");
 const key = "snow-disabled";
+const hintKey = "snow-hint-seen";
 export function SnowToggle() {
+  const [hint, setHint] = useState(() => {
+    try {
+      return !localStorage.getItem(hintKey) && !localStorage.getItem(key);
+    } catch {
+      return false;
+    }
+  });
   const [active, setActive] = useState(Date.now() < end);
   const [enabled, setEnabled] = useState(() => {
     try {
@@ -34,6 +42,7 @@ export function SnowToggle() {
         title={label}
         aria-label={label}
         onClick={() => {
+          setHint(false);
           setEnabled(!enabled);
           try {
             localStorage.setItem(key, String(enabled));
@@ -61,6 +70,22 @@ export function SnowToggle() {
           ))}
           {!enabled && <path d="M3 3l18 18" strokeWidth="2.4" />}
         </svg>
+        {enabled && hint && (
+          <span
+            className="snow-hint"
+            aria-hidden="true"
+            onAnimationStart={() => {
+              try {
+                localStorage.setItem(hintKey, "1");
+              } catch {
+                /* Private browsing */
+              }
+            }}
+            onAnimationEnd={() => setHint(false)}
+          >
+            Здесь можно выключить снежинки
+          </span>
+        )}
       </button>
       {enabled && createPortal(<Snow />, document.body)}
     </>

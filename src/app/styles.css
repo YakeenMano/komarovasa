@@ -683,3 +683,49 @@ body:has(.fancybox__container) .snow {
   ) {
   object-position: center;
 }
+.snow-toggle {
+  position: relative;
+}
+.snow-hint {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: max-content;
+  max-width: calc(100vw - 48px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #191919;
+  color: white;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+}
+.snow-hint::before {
+  content: "";
+  position: absolute;
+  right: 17px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.loading) .snow-hint {
+    animation: snow-hint 5s 450ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+@keyframes snow-hint {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  4%,
+  96% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
