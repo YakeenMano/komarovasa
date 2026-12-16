@@ -9,7 +9,7 @@
       html.loading {
         overflow: hidden;
       }
-      #loader:not([hidden]) {
+      #loader {
         position: fixed;
         inset: 0;
         display: grid;
@@ -18,6 +18,30 @@
         background: #fff;
         color: #191919;
         font: 900 34px/1 system-ui;
+        transition: opacity 200ms ease;
+      }
+      #loader.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 450ms ease,
+          visibility 0s linear 450ms;
+      }
+      #boot-error {
+        display: none;
+        padding: 64px 24px;
+        font: 17px/1.4 system-ui;
+        color: #191919;
+      }
+      html.boot-failed #boot-error {
+        display: block;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loader,
+        #loader.is-hidden {
+          transition: none;
+        }
       }
       #loader span {
         display: grid;
@@ -28,7 +52,7 @@
         content: "";
         height: 3px;
         border-radius: 4px;
-        background: #2657c8;
+        background: #3660f0;
       }
       @media (prefers-reduced-motion: no-preference) {
         #loader span:after {
@@ -46,12 +70,58 @@
         }
       }
     </style>
+    <script>
+      // Shown even if the app bundle never runs: a fallback timer and script load errors.
+      (function () {
+        var html = document.documentElement;
+        window.revealPage = function (failed) {
+          if (failed) html.classList.add("boot-failed");
+          if (document.readyState === "loading")
+            return document.addEventListener("DOMContentLoaded", function () {
+              window.revealPage();
+            });
+          if (window.revealPage.done) return;
+          window.revealPage.done = true;
+          performance.mark("page-revealed");
+          clearTimeout(timer);
+          document.getElementById("root").inert = false;
+          document.getElementById("loader").classList.add("is-hidden");
+          html.classList.remove("loading");
+        };
+        var timer = setTimeout(function () {
+          window.revealPage();
+        }, 9000);
+        addEventListener(
+          "error",
+          function (e) {
+            var t = e.target;
+            if (t && (t.tagName === "SCRIPT" || t.tagName === "LINK"))
+              window.revealPage(true);
+          },
+          true,
+        );
+      })();
+    </script>
   </head>
   <body id="top">
     <div id="loader" role="status" aria-label="Загрузка портфолио">
       <span aria-hidden="true">SK</span>
     </div>
-    <div id="root" inert></div>
+    <div id="root" inert>
+      <p id="boot-error">
+        Не удалось загрузить страницу. <a href="">Обновить</a>
+      </p>
+    </div>
+    <noscript>
+      <style>
+        #loader {
+          display: none;
+        }
+      </style>
+      <p style="padding: 64px 24px">
+        Для просмотра портфолио включите JavaScript.
+      </p>
+    </noscript>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

@@ -33,7 +33,7 @@ export default function Project() {
       <div className="case-section">
         <h2>Задачи</h2>
         <div className="bg-[#f4f4f5] flex gap-[12px] items-center px-4 py-3 relative rounded-[11px] w-full">
-          <p className="font-extrabold leading-[normal] relative text-[19px] text-[color:#2657c8]">
+          <p className="font-extrabold leading-[normal] relative text-[19px] text-accent">
             -
           </p>
           <p className="flex-[1_0_0] font-normal leading-[1.3] min-w-px relative text-[17px] text-[color:#5f5f62]">
@@ -42,7 +42,7 @@ export default function Project() {
           </p>
         </div>
         <div className="bg-[#f4f4f5] flex gap-[12px] items-center px-4 py-3 relative rounded-[11px] w-full">
-          <p className="font-extrabold leading-[normal] relative text-[19px] text-[color:#2657c8]">
+          <p className="font-extrabold leading-[normal] relative text-[19px] text-accent">
             -
           </p>
           <p className="flex-[1_0_0] font-normal leading-[1.3] min-w-px relative text-[17px] text-[color:#5f5f62]">
@@ -51,7 +51,7 @@ export default function Project() {
           </p>
         </div>
         <div className="bg-[#f4f4f5] flex gap-[12px] items-center px-4 py-3 relative rounded-[11px] w-full">
-          <p className="font-extrabold leading-[normal] relative text-[19px] text-[color:#2657c8]">
+          <p className="font-extrabold leading-[normal] relative text-[19px] text-accent">
             -
           </p>
           <p className="flex-[1_0_0] font-normal leading-[1.3] min-w-px relative text-[17px] text-[color:#5f5f62]">

@@ -9,7 +9,7 @@ export default function Project() {
             BB
           </p>
         </div>
-        <h1 className="font-extrabold leading-[0] relative text-[30px] text-[color:#191919] tracking-[-0.6px] w-full">
+        <h1 className="font-extrabold leading-[37px] relative text-[30px] text-[color:#191919] tracking-[-0.6px] w-full">
           <span className="block leading-[37px] mb-0">
             Фирменный стиль для бистро
           </span>

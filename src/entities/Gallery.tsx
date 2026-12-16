@@ -1,12 +1,26 @@
 import gallery from "./gallery.json";
 import { Photo } from "../shared/Photo";
+import { projectOfGallery } from "../app/projects";
 
 // Tile coordinates use the original Figma frame as the reference for proportional gaps.
-export function Gallery({ id }: { id: keyof typeof gallery }) {
+export function Gallery({
+  id,
+  alt,
+}: {
+  id: keyof typeof gallery;
+  alt?: string;
+}) {
   const frame = gallery[id];
   const { width, height, space, tiles } = frame;
   const caption = "caption" in frame ? frame.caption : undefined;
   const base = "/work/" + id;
+  const name = projectOfGallery(id)?.name ?? "Проект";
+  const describe = (i: number) =>
+    alt ??
+    caption ??
+    (tiles.length > 1
+      ? `${name}: макет ${i + 1} из ${tiles.length}`
+      : `${name}: макет`);
   return (
     <figure
       className="mx-auto w-full"
@@ -24,15 +38,7 @@ export function Gallery({ id }: { id: keyof typeof gallery }) {
               height: (h / height) * 100 + "%",
             }}
           >
-            <Photo
-              src={base + "-" + i + ".webp"}
-              alt={
-                caption ||
-                (frame.diagram
-                  ? "Этапы работы"
-                  : "Иллюстрация проекта " + (i + 1))
-              }
-            />
+            <Photo src={base + "-" + i + ".webp"} alt={describe(i)} />
           </div>
         ))}
         {frame.overlay && (

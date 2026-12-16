@@ -1,109 +1,30 @@
-import { useMobile } from "../shared/useMobile";
-import { useRef, type PointerEvent } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Autoplay, Keyboard } from "swiper/modules";
-import "swiper/css";
+import { isMobile, useMobile } from "../shared/useMobile";
+import { useEffect, useState } from "react";
+import type { Project } from "../app/projects";
 import { experience } from "../entities/experience";
-type Card = { cover: string; slug: string; name: string; tags: string[] };
-function DesktopSlider({ projects }: { projects: Card[] }) {
-  const tip = useRef<HTMLDivElement>(null);
-  function hideTip() {
-    tip.current?.removeAttribute("data-visible");
-  }
-  function positionTip(event: PointerEvent<HTMLAnchorElement>) {
-    const node = tip.current;
-    if (!node || event.pointerType !== "mouse" || event.buttons !== 0)
-      return hideTip();
-    const { clientX: x, clientY: y } = event;
-    const left =
-      x + 18 + node.offsetWidth > window.innerWidth - 10
-        ? x - node.offsetWidth - 18
-        : x + 18;
-    const top =
-      y + 20 + node.offsetHeight > window.innerHeight - 10
-        ? y - node.offsetHeight - 16
-        : y + 20;
-    node.style.transform =
-      "translate3d(" + Math.max(8, left) + "px," + Math.max(8, top) + "px,0)";
-    node.dataset.visible = "true";
-  }
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return (
-    <section id="projects" aria-label="Проекты">
-      <Swiper
-        modules={[Autoplay, Keyboard, A11y]}
-        loop
-        centeredSlides
-        slidesPerView="auto"
-        initialSlide={2}
-        spaceBetween={12}
-        grabCursor
-        keyboard={{ enabled: true, onlyInViewport: true }}
-        speed={reduced ? 0 : 300}
-        autoplay={
-          reduced
-            ? false
-            : {
-                delay: 5000,
-                waitForTransition: false,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }
-        }
-      >
-        {[...projects, ...projects].map(({ slug, name, tags, cover }, i) => (
-          <SwiperSlide key={slug + i}>
-            <a
-              onPointerEnter={positionTip}
-              onPointerMove={positionTip}
-              onPointerDown={hideTip}
-              onPointerCancel={hideTip}
-              onPointerLeave={hideTip}
-              className="card block"
-              href={"/" + slug}
-            >
-              <div className="overflow-hidden">
-                <img
-                  width={617}
-                  height={353}
-                  className="w-full"
-                  src={cover}
-                  alt=""
-                />
-              </div>
-              <div className="flex flex-wrap gap-1.5 mt-[15px]">
-                <strong className="tag font-semibold">{name}</strong>
-                {tags.map((tag) => (
-                  <span className="tag" key={tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </a>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-      <div ref={tip} className="case-tip" aria-hidden="true">
-        <span>
-          Ознакомиться с кейсом{" "}
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M3 13 13 3M4 3h9v9" />
-          </svg>
-        </span>
-      </div>
-    </section>
+type Slider = typeof import("../widgets/ProjectSlider").DesktopSlider;
+let Slider: Slider | undefined;
+function loadSlider() {
+  return import("../widgets/ProjectSlider").then(
+    (m) => (Slider = m.DesktopSlider),
   );
 }
-function MobileProjects({ projects }: { projects: Card[] }) {
+// The Swiper slider is only needed on wide screens.
+export function preloadHome() {
+  return isMobile() ? undefined : loadSlider();
+}
+function DesktopProjects({ projects }: { projects: Project[] }) {
+  const [Loaded, setLoaded] = useState(() => Slider);
+  useEffect(() => {
+    if (!Loaded) loadSlider().then((s) => setLoaded(() => s));
+  }, [Loaded]);
+  return Loaded ? (
+    <Loaded projects={projects} />
+  ) : (
+    <section id="projects" aria-label="Проекты" className="min-h-[400px]" />
+  );
+}
+function MobileProjects({ projects }: { projects: Project[] }) {
   return (
     <section id="projects" className="mobile-projects">
       <h2>Проекты</h2>
@@ -115,6 +36,7 @@ function MobileProjects({ projects }: { projects: Card[] }) {
             </div>
           ) : (
             <img
+              loading="lazy"
               src={cover}
               width="617"
               height="353"
@@ -138,10 +60,10 @@ function MobileProjects({ projects }: { projects: Card[] }) {
     </section>
   );
 }
-export function Home({ projects }: { projects: Card[] }) {
+export function Home({ projects }: { projects: Project[] }) {
   const mobile = useMobile();
   return (
-    <main>
+    <main id="content">
       <section className="intro flex justify-between gap-6 flex-wrap px-6">
         <div>
           <h1 className="font-bold">
@@ -179,7 +101,7 @@ export function Home({ projects }: { projects: Card[] }) {
       {mobile ? (
         <MobileProjects projects={projects} />
       ) : (
-        <DesktopSlider projects={projects} />
+        <DesktopProjects projects={projects} />
       )}
       <section
         id="experience"
@@ -194,6 +116,7 @@ export function Home({ projects }: { projects: Card[] }) {
               <div className="flex justify-between gap-3 flex-wrap items-center md:px-5">
                 <h3 className="flex items-center gap-3 font-semibold text-[17px] text-[#191919]">
                   <span
+                    aria-hidden="true"
                     className="rounded-full size-7 text-white grid place-items-center text-sm"
                     style={{ background: color }}
                   >

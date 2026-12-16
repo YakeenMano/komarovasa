@@ -57,10 +57,20 @@ export function Header({ project }: { project: boolean }) {
       className="sticky top-0 z-30 bg-white flex flex-wrap gap-5 justify-between items-center min-h-[89px] border-b border-[#eee] px-6 py-5"
     >
       <Logo />
-      <div className="mobile-only mobile-behance">{behance} →</div>
-      <nav className="flex gap-9 mr-5 leading-[1.3]">
+      <div className="mobile-only mobile-behance">
+        {behance} <span aria-hidden="true">→</span>
+      </div>
+      <nav
+        aria-label="Основная навигация"
+        className="flex gap-9 mr-5 leading-[1.3]"
+      >
         <a href="/#projects">
-          {project && <span className="mobile-only">← </span>}Проекты
+          {project && (
+            <span className="mobile-only" aria-hidden="true">
+              ←{" "}
+            </span>
+          )}
+          Проекты
         </a>
         <a className={project ? "desktop-only" : ""} href="/#experience">
           Опыт
@@ -88,7 +98,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Написать в Telegram →
+            Написать в Telegram <span aria-hidden="true">→</span>
           </a>
         </div>
         <div className="grid content-start gap-3 text-[17px] leading-[1.3]">
@@ -99,14 +109,18 @@ export function Footer() {
         </div>
         <div className="grid content-start gap-4 text-[17px] leading-[1.3]">
           <h3>Портфолио</h3>
-          <a href="/#projects">Все проекты →</a>
-          <div>{behance} →</div>
+          <a href="/#projects">
+            Все проекты <span aria-hidden="true">→</span>
+          </a>
+          <div>
+            {behance} <span aria-hidden="true">→</span>
+          </div>
         </div>
       </div>
       <div className="flex items-center justify-between pt-[28px]">
         <Logo />
         <a className="md:mr-6" href="#top">
-          Наверх ↑
+          Наверх <span aria-hidden="true">↑</span>
         </a>
       </div>
     </footer>

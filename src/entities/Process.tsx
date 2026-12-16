@@ -51,10 +51,16 @@ export function Process({ id }: { id: keyof typeof steps }) {
       <h2>Дизайн-процесс</h2>
       {!useMobile() ? (
         <div>
-          <p className="text-[15px] leading-[1.3] text-[#2657c8] mb-3">
+          <p className="text-[15px] leading-[1.3] text-accent mb-3">
             Этапы работы
           </p>
-          <Gallery id={id} />
+          <Gallery
+            id={id}
+            alt={
+              "Этапы работы: " +
+              steps[id].map((step, i) => `${i + 1}. ${step}`).join("; ")
+            }
+          />
         </div>
       ) : (
         <ol>
