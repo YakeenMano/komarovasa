@@ -618,25 +618,6 @@ html {
     padding-top: 24px;
   }
 }
-.edem-cover {
-  aspect-ratio: 350/200;
-  background: #2494e8;
-  display: grid;
-  place-items: center;
-}
-.edem-cover img {
-  width: 77.66%;
-  height: auto;
-  transform: translateY(9%);
-}
-.edem-detail {
-  height: 100%;
-  aspect-ratio: auto;
-}
-.edem-detail img {
-  width: 76%;
-  transform: none;
-}
 @media (max-width: 760px) {
   .project .case-section > div.flex > p:first-child {
     font-size: 0;

@@ -30,20 +30,14 @@ function MobileProjects({ projects }: { projects: Project[] }) {
       <h2>Проекты</h2>
       {projects.map(({ slug, name, cover, tags }) => (
         <a key={slug} href={"/" + slug}>
-          {slug === "edem" ? (
-            <div className="edem-cover">
-              <img src="/edem-mobile.svg" alt="" />
-            </div>
-          ) : (
-            <img
-              loading="lazy"
-              src={cover}
-              width="617"
-              height="353"
-              alt=""
-              className="w-full"
-            />
-          )}
+          <img
+            loading="lazy"
+            src={cover}
+            width="617"
+            height="353"
+            alt=""
+            className="w-full"
+          />
           <strong>
             {name}
             <span aria-hidden="true">→</span>
