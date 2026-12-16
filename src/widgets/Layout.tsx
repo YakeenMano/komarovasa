@@ -1,3 +1,4 @@
+import { SnowToggle } from "./Snow";
 import { useLayoutEffect, useRef } from "react";
 const behance = (
   <a
@@ -62,7 +63,8 @@ export function Header({ project }: { project: boolean }) {
       </div>
       <nav
         aria-label="Основная навигация"
-        className="flex gap-9 mr-5 leading-[1.3]"
+        data-case={project}
+        className="flex items-center gap-9 mr-5 leading-[1.3]"
       >
         <a href="/#projects">
           {project && (
@@ -77,6 +79,7 @@ export function Header({ project }: { project: boolean }) {
         </a>
         <a href="#contacts">Контакты</a>
         <span className="desktop-only">{behance}</span>
+        <SnowToggle />
       </nav>
     </header>
   );
@@ -84,23 +87,23 @@ export function Header({ project }: { project: boolean }) {
 export function Footer() {
   return (
     <footer id="contacts" className="bg-[#0d0d0e] text-white px-6 pt-10 pb-6">
-      <div className="grid gap-6 md:grid-cols-[3fr_1.9fr_0.9fr] pb-[28px] border-b border-[#2e2e30]">
-        <div>
+      <div className="grid gap-6 contacts-grid pb-[28px] border-b border-[#2e2e30]">
+        <div className="contact-intro">
           <h2 className="text-[clamp(32px,3vw,52px)] leading-[1.115] font-extrabold tracking-tight">
             Обсудим ваш проект
           </h2>
           <p className="text-[21px] my-3 leading-[1.3] text-[#bebec2]">
             Работаю с компаниями и агентствами
           </p>
-          <a
-            className="inline-block bg-white text-black py-[15px] leading-6 px-5 rounded-xl text-[18px]"
-            href="https://t.me/dsgn_sof"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Написать в Telegram <span aria-hidden="true">→</span>
-          </a>
         </div>
+        <a
+          className="contact-button text-center bg-white text-black py-[15px] leading-6 px-5 rounded-xl text-[18px]"
+          href="https://t.me/dsgn_sof"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Написать в Telegram <span aria-hidden="true">→</span>
+        </a>
         <div className="grid content-start gap-3 text-[17px] leading-[1.3]">
           <h3>Чем могу помочь</h3>
           <p>Рекламные кампании</p>

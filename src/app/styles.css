@@ -358,7 +358,7 @@ html {
   }
   .mobile-projects h2,
   #experience h2 {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 800;
     line-height: 32px;
     letter-spacing: -0.6px;
@@ -393,7 +393,7 @@ html {
     gap: 12px;
   }
   #experience article {
-    padding: 12px 0 20px;
+    padding: 20px 0;
   }
   #experience article > div:first-child {
     display: grid;
@@ -402,27 +402,31 @@ html {
     justify-content: start;
   }
   #experience h3 {
-    gap: 8px;
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 19px;
+    gap: 12px;
+    font-size: clamp(16px, 5.12vw, 20px);
+    font-weight: 700;
+    line-height: 26px;
   }
   #experience h3 span {
-    width: 32px;
-    height: 32px;
-    transform: translateY(7px);
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 800;
   }
   #experience article p {
-    font-size: 17px;
-    line-height: 1.3;
-    margin: 12px 0;
+    font-size: 15px;
+    line-height: 23px;
+    margin: 16px 0;
   }
   .period {
     padding: 0;
-    margin: -6px 0 0 40px;
+    margin: 1px 0 0 43px;
     background: none;
-    color: #747477;
+    color: #3660f0;
+    font-weight: 600;
     font-size: 12px;
+    line-height: 18px;
   }
   .project {
     padding: 28px 20px 40px;
@@ -499,28 +503,34 @@ html {
     font-weight: 400;
     color: #747477;
   }
+  header nav[data-case="true"] {
+    min-height: 60px;
+  }
   footer#contacts {
     padding: 32px 20px 24px;
   }
   footer > div:first-child {
-    grid-template-columns: 1.55fr 1fr;
-    gap: 24px 12px;
+    grid-template-columns: minmax(0, 196fr) minmax(105px, 125fr);
+    gap: 24px clamp(12px, 7.44vw, 29px);
     padding-bottom: 24px;
   }
   footer > div:first-child > div:first-child {
     grid-column: 1/-1;
   }
   footer h2 {
-    font-size: clamp(23px, 7.7vw, 30px);
-    line-height: 1.6;
+    font-size: clamp(24px, 8.2vw, 32px);
+    line-height: 38px;
     letter-spacing: -0.7px;
   }
   footer h2 + p {
-    display: none;
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 22px;
   }
-  footer a[href^="https://t.me"]:not(.profile a) {
-    width: 100%;
-    margin-top: 12px;
+  footer .contact-button {
+    grid-column: 1/-1;
+    margin-top: 8px;
+    line-height: 20px;
     text-align: center;
     font-size: 16px;
   }
@@ -531,6 +541,12 @@ html {
   footer > div:first-child > div:not(:first-child) {
     font-size: 14px;
     gap: 12px;
+  }
+  .contacts-grid > div:last-child > :not(h3),
+  footer > div:last-child > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
   footer > div:last-child {
     padding-top: 24px;
@@ -590,4 +606,80 @@ html {
 }
 .skip-link:focus-visible {
   transform: none;
+}
+.loading .snow,
+body:has(.fancybox__container) .snow {
+  visibility: hidden;
+}
+@media (min-width: 761px) {
+  .contacts-grid {
+    grid-template-columns: minmax(0, 960fr) minmax(232px, 621fr) minmax(
+        138px,
+        295fr
+      );
+    gap: 28px 0;
+  }
+  .contact-intro {
+    padding-right: 20px;
+  }
+  .contact-intro p {
+    margin-bottom: 0;
+  }
+  .contact-button {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 379px;
+  }
+}
+
+.snow-toggle {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  color: #287add;
+  border-radius: 50%;
+  background: #eef6ff;
+}
+@media (hover: hover) {
+  .snow-toggle:hover {
+    background: #deedff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow-toggle {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  header nav {
+    gap: 12px;
+    margin-right: 0;
+  }
+}
+@media (max-width: 760px) {
+  header nav {
+    gap: 0;
+  }
+  header nav a {
+    padding-inline: 4px;
+  }
+  .snow-toggle {
+    background: transparent;
+    margin-right: -8px;
+  }
+}
+.project
+  figure
+  a
+  > img:is(
+    [src*="borscht-14-2.webp"],
+    [src*="borscht-15-1.webp"],
+    [src*="borscht-15-2.webp"],
+    [src*="lumo-26-1.webp"],
+    [src*="lumo-26-2.webp"],
+    [src*="lumo-26-0.webp"]
+  ) {
+  object-position: center;
 }
