@@ -468,29 +468,75 @@ html {
     font-size: 12px;
   }
   .project .result,
-  .project .case-section > div.flex:not(.case-copy),
-  .process li {
+  .project .case-section > div.flex:not(.case-copy) {
     padding: 10px 12px;
     border-radius: 8px;
   }
-  .project .result,
-  .process li {
+  .project .result {
     background: var(--color-accent);
     color: white;
+  }
+  .project .process {
+    gap: 16px;
   }
   .process ol {
     display: grid;
     gap: 12px;
+    position: relative;
+  }
+  .process ol::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    inset-block: 18px;
+    width: 1px;
+    background: var(--color-accent);
+    opacity: 0.26;
   }
   .process li {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 15px;
+    gap: 16px;
+    min-height: 36px;
+    font-size: 16px;
     line-height: 1.3;
   }
   .process li span {
-    width: 14px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: white;
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+  .process [data-process="edem-7"] {
+    gap: 10px;
+  }
+  .process [data-process="borscht-11"] {
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  .process
+    :is([data-process="halva-34"], [data-process="edem-7"])
+    li:last-child {
+    min-height: 30px;
+    padding-top: 6px;
+  }
+  .process [data-process="halva-34"] li:first-child {
+    min-height: 38px;
+  }
+  .process [data-process="lumo-27"] li:first-child {
+    min-height: 24px;
+  }
+  .process [data-process="lumo-27"] li:nth-child(3) {
+    min-height: 32px;
   }
   .project > a:last-child {
     padding: 14px 16px;
@@ -505,6 +551,25 @@ html {
   }
   header nav[data-case="true"] {
     min-height: 60px;
+  }
+  footer .profile a:first-child {
+    width: 34px;
+    height: 34px;
+  }
+  footer .profile img {
+    display: none;
+  }
+  footer .monogram {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background: #27272a;
+    font-size: 12px;
+  }
+  footer .profile a:last-child span {
+    margin-top: 12px;
+    opacity: 1;
+    color: #bebec2;
   }
   footer#contacts {
     padding: 32px 20px 24px;
@@ -547,6 +612,7 @@ html {
     display: flex;
     align-items: center;
     min-height: 44px;
+    gap: 4px;
   }
   footer > div:last-child {
     padding-top: 24px;

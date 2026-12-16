@@ -9,7 +9,7 @@ const behance = (
     Behance
   </a>
 );
-function Logo() {
+function Logo({ footer = false }: { footer?: boolean }) {
   return (
     <div className="profile flex items-center gap-3">
       <a
@@ -19,6 +19,7 @@ function Logo() {
         aria-label="Написать Софье в Telegram"
         className="relative block size-[46px] shrink-0 rounded-full overflow-hidden"
       >
+        {footer && <b className="monogram hidden">СК</b>}
         <img
           className="absolute max-w-none w-[130.43%] h-auto left-[-20.81%] top-[-23.92%]"
           src="/sofya.webp"
@@ -121,7 +122,7 @@ export function Footer() {
         </div>
       </div>
       <div className="flex items-center justify-between pt-[28px]">
-        <Logo />
+        <Logo footer />
         <a className="md:mr-6" href="#top">
           Наверх <span aria-hidden="true">↑</span>
         </a>

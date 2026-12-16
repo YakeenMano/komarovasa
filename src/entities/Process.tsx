@@ -63,10 +63,10 @@ export function Process({ id }: { id: keyof typeof steps }) {
           />
         </div>
       ) : (
-        <ol>
+        <ol data-process={id}>
           {steps[id].map((step, i) => (
             <li key={step}>
-              <span>{i + 1}</span>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               {step}
             </li>
           ))}
