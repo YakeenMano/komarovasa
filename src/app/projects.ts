@@ -41,7 +41,7 @@ export const projects: Project[] = [
   },
   {
     slug: "halva",
-    cover: "/work/home-3.webp",
+    cover: "/work/home-3.webp?v=20261217",
     name: "СОВКОМБАНК «Халва»",
     tags: ["Рекламные материалы"],
     load: () => import("../pages/halva"),

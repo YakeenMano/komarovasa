@@ -19,14 +19,19 @@ function Logo({ footer = false }: { footer?: boolean }) {
         aria-label="Написать Софье в Telegram"
         className="relative block size-[46px] shrink-0 rounded-full overflow-hidden"
       >
-        {footer && <b className="monogram hidden">СК</b>}
-        <img
-          className="absolute max-w-none w-[130.43%] h-auto left-[-20.81%] top-[-23.92%]"
-          src="/sofya.webp"
-          width="240"
-          height="320"
-          alt="Софья Комарова"
-        />
+        {footer ? (
+          <b className="monogram grid place-items-center h-full bg-[#242428]">
+            СК
+          </b>
+        ) : (
+          <img
+            className="absolute max-w-none w-[130.43%] h-auto left-[-20.81%] top-[-23.92%]"
+            src="/sofya.webp"
+            width="240"
+            height="320"
+            alt="Софья Комарова"
+          />
+        )}
       </a>
       <a href="/">
         <strong className="block text-[21px] leading-[25px]">
@@ -86,6 +91,7 @@ export function Header({ project }: { project: boolean }) {
   );
 }
 export function Footer() {
+  const maxProfile = import.meta.env.VITE_MAX_PROFILE;
   return (
     <footer id="contacts" className="bg-[#0d0d0e] text-white px-6 pt-10 pb-6">
       <div className="grid gap-6 contacts-grid pb-[28px] border-b border-[#2e2e30]">
@@ -97,14 +103,26 @@ export function Footer() {
             Работаю с компаниями и агентствами
           </p>
         </div>
-        <a
-          className="contact-button text-center bg-white text-black py-[15px] leading-6 px-5 rounded-xl text-[18px]"
-          href="https://t.me/dsgn_sof"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Написать в Telegram <span aria-hidden="true">→</span>
-        </a>
+        <div className="contact-actions">
+          <a
+            className="contact-button bg-white text-[#191919] font-medium"
+            href="https://t.me/dsgn_sof"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Написать в Telegram <span aria-hidden="true">→</span>
+          </a>
+          {maxProfile && (
+            <a
+              className="contact-button bg-[#bebec2] text-[#3f3f3f]"
+              href={maxProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Написать в MAX
+            </a>
+          )}
+        </div>
         <div className="grid content-start gap-3 text-[17px] leading-[1.3]">
           <h3>Чем могу помочь</h3>
           <p>Рекламные кампании</p>

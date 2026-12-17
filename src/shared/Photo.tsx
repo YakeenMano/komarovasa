@@ -1,5 +1,5 @@
 export function Photo({ src, alt }: { src: string; alt: string }) {
-  const full = src + "?v=20261216-hd";
+  const full = src + "?v=20261217";
   const preview = full.replace("/work/", "/preview/");
   return (
     <a
