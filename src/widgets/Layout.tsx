@@ -91,7 +91,6 @@ export function Header({ project }: { project: boolean }) {
   );
 }
 export function Footer() {
-  const maxProfile = import.meta.env.VITE_MAX_PROFILE;
   return (
     <footer id="contacts" className="bg-[#0d0d0e] text-white px-6 pt-10 pb-6">
       <div className="grid gap-6 contacts-grid pb-[28px] border-b border-[#2e2e30]">
@@ -112,16 +111,15 @@ export function Footer() {
           >
             Написать в Telegram <span aria-hidden="true">→</span>
           </a>
-          {maxProfile && (
-            <a
-              className="contact-button bg-[#bebec2] text-[#3f3f3f]"
-              href={maxProfile}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Написать в MAX
-            </a>
-          )}
+
+          <a
+            className="contact-button bg-[#bebec2] text-[#3f3f3f]"
+            href="https://max.ru/u/f9LHodD0cOKyuaq7hNX8_AvSMRBQ8PqO3xzeXHFe8rY_JHWvoG8Sp8eSXQE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Написать в MAX
+          </a>
         </div>
         <div className="grid content-start gap-3 text-[17px] leading-[1.3]">
           <h3>Чем могу помочь</h3>
