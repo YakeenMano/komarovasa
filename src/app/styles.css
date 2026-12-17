@@ -37,6 +37,7 @@ span.tag {
   grid-column: 1/-1;
 }
 .contact-button {
+  --contact-color: #0077b5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,6 +48,7 @@ span.tag {
   font-size: 18px;
 }
 .contact-button + .contact-button {
+  --contact-color: #5545df;
   width: 242px;
 }
 footer h3 {
@@ -59,11 +61,24 @@ footer h3 {
   flex-wrap: wrap;
 }
 @media (hover: hover) and (pointer: fine) {
-  a:not(.card):hover {
+  .contact-button:hover {
+    background-color: var(--contact-color);
+    color: white;
+  }
+  a:not(.card, .contact-button):hover {
     opacity: 0.78;
   }
 }
+.contact-button:is(:focus-visible, :active) {
+  background-color: var(--contact-color);
+  color: white;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .contact-button {
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out;
+  }
   html:not(.lenis) {
     scroll-behavior: smooth;
   }
